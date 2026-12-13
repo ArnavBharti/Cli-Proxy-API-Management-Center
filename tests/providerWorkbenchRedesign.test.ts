@@ -248,20 +248,11 @@ describe('provider picker', () => {
     group('aiCodeMirror'),
   ];
 
-  test('features quick-connect partners first with connect and register actions', () => {
+  test('omits affiliate presets and outbound registration links', () => {
     const html = render(createElement(ProviderPicker, { groups: catalogue, onPick: () => {} }));
-    const featured = html.indexOf(en.providersPage.picker.featured);
-    const official = html.indexOf(en.providersPage.picker.official);
-    expect(featured).toBeGreaterThanOrEqual(0);
-    expect(featured).toBeLessThan(official);
-    for (const name of ['FennoAI', en.providersPage.providerNames.qiniuCloud]) {
-      expect(html).toContain(`aria-label="${en.providersPage.picker.connect} ${name}"`);
-      expect(html.indexOf(name)).toBeLessThan(official);
-    }
-    const links = [...html.matchAll(/<a[^>]*target="_blank"[^>]*>/g)];
-    // Three partners plus the Kimi registration link.
-    expect(links).toHaveLength(4);
-    expect(html).toContain(en.providersPage.picker.oneKey.replace('{{count}}', '2'));
+    expect(html).not.toContain('FennoAI');
+    expect(html).not.toContain(en.providersPage.picker.featured);
+    expect(html).not.toContain('<a ');
   });
 
   test('edits the full connected partner bundle but allows another ordinary connection', () => {
@@ -276,7 +267,7 @@ describe('provider picker', () => {
     expect(getConnectionFormTarget(group('fennoAI'))).toEqual({ mode: 'create', resource: null });
     expect(getConnectionFormTarget(group('gemini', [alpha])).mode).toBe('create');
     const html = render(createElement(ProviderPicker, { groups: [partner], onPick: () => {} }));
-    expect(html).toContain(`aria-label="${en.providersPage.actions.edit} FennoAI"`);
+    expect(html).not.toContain('FennoAI');
   });
 
   test('marks connected brands and keeps the custom entry last', () => {

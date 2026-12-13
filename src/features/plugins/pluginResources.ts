@@ -33,6 +33,19 @@ export const resolvePluginAssetURL = (value: string, apiBase: string) => {
   return base ? `${base}${trimmed}` : trimmed;
 };
 
+export function resolvePluginFrameURL(path: string, apiBase: string) {
+  const base = normalizeApiBase(apiBase);
+  if (!base || !path.startsWith('/v0/resource/plugins/')) return '';
+  try {
+    const url = new URL(base + path);
+    const root = new URL(base + '/v0/resource/plugins/');
+    if (url.origin !== root.origin || !url.pathname.startsWith(root.pathname)) return '';
+    return url.href;
+  } catch {
+    return '';
+  }
+}
+
 // Registry entries usually carry an "owner/repo" slug rather than a full URL.
 export const buildRepositoryURL = (repository: string) => {
   const trimmed = repository.trim();

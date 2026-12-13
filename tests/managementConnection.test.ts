@@ -1,6 +1,9 @@
 import { describe, expect, test } from 'bun:test';
 import { computeApiUrl, normalizeApiBase } from '../src/utils/connection';
-import { resolvePluginAssetURL } from '../src/features/plugins/pluginResources';
+import {
+  resolvePluginAssetURL,
+  resolvePluginFrameURL,
+} from '../src/features/plugins/pluginResources';
 
 describe('v8-only management connections', () => {
   test.each([
@@ -30,4 +33,17 @@ describe('v8-only management connections', () => {
       );
     }
   });
+});
+
+test('plugin frames stay inside the configured resource directory', () => {
+  const base = 'http://127.0.0.1:8317';
+  expect(resolvePluginFrameURL('/v0/resource/plugins/demo/panel', base)).toBe(
+    base + '/v0/resource/plugins/demo/panel'
+  );
+  for (const path of [
+    'https://example.invalid',
+    '/management.html',
+    '/v0/resource/plugins/../other',
+  ])
+    expect(resolvePluginFrameURL(path, base)).toBe('');
 });

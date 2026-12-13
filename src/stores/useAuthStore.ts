@@ -7,7 +7,6 @@ import { create } from 'zustand';
 import { persist, createJSONStorage } from 'zustand/middleware';
 import type { AuthState, LoginCredentials, ConnectionStatus } from '@/types';
 import { STORAGE_KEY_AUTH } from '@/utils/constants';
-import { isCurrentObfuscated } from '@/utils/encryption';
 import { optionalLocalStorage } from '@/services/storage/optionalLocalStorage';
 import { ObfuscatedStorageService } from '@/services/storage/secureStorage';
 import { apiClient } from '@/services/api/client';
@@ -114,7 +113,7 @@ export const useAuthStore = create<AuthStoreState>()(
       login: async (credentials) => {
         const apiBase = normalizeApiBase(credentials.apiBase);
         const managementKey = credentials.managementKey.trim();
-        const rememberPassword = credentials.rememberPassword ?? get().rememberPassword ?? false;
+        const rememberPassword = false;
 
         // A retry with identical credentials still owns a new attempt (and new response events).
         apiClient.setConfig({ apiBase, managementKey }, { newSession: true });
@@ -160,11 +159,7 @@ export const useAuthStore = create<AuthStoreState>()(
             rememberPassword,
             connectionStatus: 'connected',
           });
-          if (rememberPassword) {
-            optionalLocalStorage.setItem('isLoggedIn', 'true');
-          } else {
-            optionalLocalStorage.removeItem('isLoggedIn');
-          }
+          optionalLocalStorage.removeItem('isLoggedIn');
         } catch (error: unknown) {
           // A current 401 may have synchronously logged out. Preserve its original error.
           if (isCurrentAttempt()) set({ connectionStatus: 'error' });
@@ -243,29 +238,20 @@ export const useAuthStore = create<AuthStoreState>()(
         getItem: (name) => {
           // Retire all pre-v2 login credentials without decoding or migrating them.
           optionalLocalStorage.removeItem('managementKey');
-          const raw = optionalLocalStorage.getItem(name);
-          if (!raw || !isCurrentObfuscated(raw)) {
-            optionalLocalStorage.removeItem(name);
-            optionalLocalStorage.removeItem('isLoggedIn');
-            return null;
-          }
-          const data = authStorage.getItem<AuthStoreState>(name);
-          return data ? JSON.stringify(data) : null;
+          optionalLocalStorage.removeItem(name);
+          optionalLocalStorage.removeItem('isLoggedIn');
+          optionalLocalStorage.removeItem('apiBase');
+          optionalLocalStorage.removeItem('apiUrl');
+          return null;
         },
-        setItem: (name, value) => {
-          authStorage.setItem(name, JSON.parse(value));
+        setItem: (name) => {
+          optionalLocalStorage.removeItem(name);
         },
         removeItem: (name) => {
           authStorage.removeItem(name);
         },
       })),
-      partialize: (state) => ({
-        apiBase: state.apiBase,
-        ...(state.rememberPassword ? { managementKey: state.managementKey } : {}),
-        rememberPassword: state.rememberPassword,
-        serverVersion: state.serverVersion,
-        serverBuildDate: state.serverBuildDate,
-      }),
+      partialize: () => ({}),
     }
   )
 );

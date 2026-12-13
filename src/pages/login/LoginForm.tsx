@@ -1,6 +1,5 @@
 import { useId, useRef, type FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
-import { SelectionCheckbox } from '@/components/ui/SelectionCheckbox';
 import { IconAlertTriangle, IconCheck, IconEye, IconEyeOff } from '@/components/ui/icons';
 import styles from './LoginForm.module.scss';
 
@@ -11,7 +10,6 @@ export interface LoginFormProps {
   editingBase: boolean;
   managementKey: string;
   showKey: boolean;
-  rememberPassword: boolean;
   loading: boolean;
   success?: boolean;
   error: string;
@@ -19,7 +17,6 @@ export interface LoginFormProps {
   onEditingBaseChange: (value: boolean) => void;
   onManagementKeyChange: (value: string) => void;
   onShowKeyChange: (value: boolean) => void;
-  onRememberPasswordChange: (value: boolean) => void;
   onSubmit: () => void;
 }
 
@@ -29,7 +26,6 @@ export function LoginForm({
   editingBase,
   managementKey,
   showKey,
-  rememberPassword,
   loading,
   success = false,
   error,
@@ -37,7 +33,6 @@ export function LoginForm({
   onEditingBaseChange,
   onManagementKeyChange,
   onShowKeyChange,
-  onRememberPasswordChange,
   onSubmit,
 }: LoginFormProps) {
   const { t } = useTranslation();
@@ -112,7 +107,7 @@ export function LoginForm({
             className={`${styles.input} ${styles.inputWithAction}`}
             type={showKey ? 'text' : 'password'}
             name="cpa-management-key"
-            autoComplete="current-password"
+            autoComplete="off"
             autoFocus={!editingBase}
             spellCheck={false}
             placeholder={t('login.management_key_placeholder')}
@@ -133,15 +128,6 @@ export function LoginForm({
             {showKey ? <IconEyeOff size={16} /> : <IconEye size={16} />}
           </button>
         </div>
-      </div>
-
-      <div className={styles.options} data-stagger>
-        <SelectionCheckbox
-          checked={rememberPassword}
-          onChange={onRememberPasswordChange}
-          label={t('login.remember_password_label')}
-          labelClassName={styles.checkboxLabel}
-        />
       </div>
 
       <div className={styles.actions} data-stagger>

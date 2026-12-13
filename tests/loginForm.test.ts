@@ -13,14 +13,12 @@ const baseProps: LoginFormProps = {
   editingBase: false,
   managementKey: '',
   showKey: false,
-  rememberPassword: false,
   loading: false,
   error: '',
   onApiBaseChange: noop,
   onEditingBaseChange: noop,
   onManagementKeyChange: noop,
   onShowKeyChange: noop,
-  onRememberPasswordChange: noop,
   onSubmit: noop,
 };
 
@@ -41,7 +39,7 @@ describe('LoginForm', () => {
     const markup = render();
     expect(markup).toContain('<form');
     expect(markup).toContain('type="submit"');
-    expect(markup).toMatch(/autocomplete="current-password"/i);
+    expect(markup).toMatch(/autocomplete="off"/i);
   });
 
   test('shows the detected URL read-only until the user chooses to change it', () => {

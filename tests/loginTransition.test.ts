@@ -19,14 +19,12 @@ const formProps: LoginFormProps = {
   editingBase: false,
   managementKey: 'sk-demo',
   showKey: false,
-  rememberPassword: false,
   loading: false,
   error: '',
   onApiBaseChange: noop,
   onEditingBaseChange: noop,
   onManagementKeyChange: noop,
   onShowKeyChange: noop,
-  onRememberPasswordChange: noop,
   onSubmit: noop,
 };
 

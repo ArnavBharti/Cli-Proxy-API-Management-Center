@@ -104,7 +104,7 @@ describe('v2 login persistence', () => {
     expect(values.has('isLoggedIn')).toBe(false);
   });
 
-  test('restores a new remembered login', async () => {
+  test('purges previously remembered keys', async () => {
     obfuscatedStorage.setItem(STORAGE_KEY_AUTH, {
       state: {
         apiBase: 'http://proxy.example.com',
@@ -115,17 +115,21 @@ describe('v2 login persistence', () => {
     });
     values.set('isLoggedIn', 'true');
     await useAuthStore.persist.rehydrate();
-    expect(useAuthStore.getState().managementKey).toBe('test-key');
-    expect(useAuthStore.getState().hasRestorableSession()).toBe(true);
+    expect(useAuthStore.getState().managementKey).toBe('');
+    expect(values.has(STORAGE_KEY_AUTH)).toBe(false);
+    expect(useAuthStore.getState().hasRestorableSession()).toBe(false);
   });
 
-  test('does not persist a key when remember password is disabled', () => {
-    useAuthStore.setState({ managementKey: 'not-persisted', rememberPassword: false });
-    const saved = obfuscatedStorage.getItem<{ state: { managementKey?: string } }>(
-      STORAGE_KEY_AUTH
-    );
-    expect(saved?.state.managementKey).toBeUndefined();
-  });
+  test.each([true, false])(
+    'does not persist keys even when persistence was requested (%s)',
+    (rememberPassword) => {
+      useAuthStore.setState({ managementKey: 'not-persisted', rememberPassword });
+      const saved = obfuscatedStorage.getItem<{ state: { managementKey?: string } }>(
+        STORAGE_KEY_AUTH
+      );
+      expect(saved?.state.managementKey).toBeUndefined();
+    }
+  );
 });
 
 describe('splash pacing', () => {

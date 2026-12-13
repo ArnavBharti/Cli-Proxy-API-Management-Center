@@ -10,7 +10,7 @@ import type { PluginListResponse } from '@/types';
 import {
   collectPluginResourceEntries,
   PLUGIN_RESOURCES_REFRESH_EVENT,
-  resolvePluginAssetURL,
+  resolvePluginFrameURL,
 } from './pluginResources';
 import styles from './PluginResourcePage.module.scss';
 
@@ -85,7 +85,7 @@ export function PluginResourcePage() {
     return entries.find((entry) => entry.pluginID === pluginID && entry.menuIndex === menuIndex);
   }, [data?.plugins, menuIndex, pluginID]);
 
-  const iframeSrc = resource ? resolvePluginAssetURL(resource.menu.path, apiBase) : '';
+  const iframeSrc = resource ? resolvePluginFrameURL(resource.menu.path, apiBase) : '';
 
   return (
     <div className={styles.page}>
@@ -117,7 +117,7 @@ export function PluginResourcePage() {
           src={iframeSrc}
           title={resource.label}
           referrerPolicy="no-referrer"
-          allow="clipboard-read; clipboard-write"
+          sandbox="allow-scripts allow-forms"
         />
       )}
     </div>

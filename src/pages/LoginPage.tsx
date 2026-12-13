@@ -111,10 +111,6 @@ export function LoginPage() {
   );
   const [showCustomBase, setShowCustomBase] = useState(false);
   const [showKey, setShowKey] = useState(false);
-  const [rememberPassword, setRememberPassword] = useState(() => {
-    const { rememberPassword: remembered, managementKey: key } = useAuthStore.getState();
-    return remembered || Boolean(key);
-  });
   const [phase, setPhase] = useState<LoginPhase>('idle');
   // 仅在确实会自动登录时显示启动画面
   const [autoLoading, setAutoLoading] = useState(() =>
@@ -185,9 +181,6 @@ export function LoginPage() {
           const stored = useAuthStore.getState();
           setApiBase((previous) => stored.apiBase || previous || detectedBase);
           setManagementKey((previous) => stored.managementKey || previous);
-          setRememberPassword(
-            (previous) => stored.rememberPassword || Boolean(stored.managementKey) || previous
-          );
         }
       } finally {
         setAutoLoading(false);
@@ -213,7 +206,6 @@ export function LoginPage() {
       await login({
         apiBase: baseToUse,
         managementKey: managementKey.trim(),
-        rememberPassword,
       });
     } catch (err: unknown) {
       const message = getLocalizedErrorMessage(err, t);
@@ -232,7 +224,6 @@ export function LoginPage() {
     managementKey,
     phase,
     redirectTarget,
-    rememberPassword,
     showNotification,
     t,
   ]);
@@ -290,7 +281,6 @@ export function LoginPage() {
                 editingBase={showCustomBase}
                 managementKey={managementKey}
                 showKey={showKey}
-                rememberPassword={rememberPassword}
                 loading={loading}
                 success={phase === 'success' || phase === 'exiting'}
                 error={error}
@@ -298,7 +288,6 @@ export function LoginPage() {
                 onEditingBaseChange={setShowCustomBase}
                 onManagementKeyChange={setManagementKey}
                 onShowKeyChange={setShowKey}
-                onRememberPasswordChange={setRememberPassword}
                 onSubmit={handleSubmit}
               />
             </div>
