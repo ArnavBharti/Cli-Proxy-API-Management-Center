@@ -9,38 +9,38 @@
 @mixin login-tokens-light {
   color-scheme: light;
 
-  --login-bg: #faf9f5;
-  --login-dot-color: #1c1917;
-  --login-title: #1c1917;
+  --login-bg: #fafafa;
+  --login-dot-color: #161616;
+  --login-title: #161616;
 
-  --login-text: #1c1917;
-  --login-text-muted: #57534e;
-  --login-text-faint: #8a847e;
+  --login-text: #161616;
+  --login-text-muted: #5c5c5c;
+  --login-text-faint: #808080;
 
-  --login-field-bg: rgba(28, 25, 23, 0.025);
+  --login-field-bg: rgba(0, 0, 0, 0.025);
   --login-field-bg-focus: #ffffff;
-  --login-readout-bg: rgba(28, 25, 23, 0.045);
-  --login-border: rgba(28, 25, 23, 0.12);
-  --login-border-hover: rgba(28, 25, 23, 0.24);
-  --login-focus-border: rgba(28, 25, 23, 0.55);
-  --login-focus-ring: rgba(28, 25, 23, 0.07);
-  --login-hover-bg: rgba(28, 25, 23, 0.06);
-  --login-outline: rgba(28, 25, 23, 0.5);
+  --login-readout-bg: rgba(0, 0, 0, 0.045);
+  --login-border: rgba(0, 0, 0, 0.12);
+  --login-border-hover: rgba(0, 0, 0, 0.24);
+  --login-focus-border: rgba(0, 0, 0, 0.55);
+  --login-focus-ring: rgba(0, 0, 0, 0.07);
+  --login-hover-bg: rgba(0, 0, 0, 0.06);
+  --login-outline: rgba(0, 0, 0, 0.5);
 
-  --login-submit-bg: #1c1917;
+  --login-submit-bg: #242424;
   --login-submit-hover: #000000;
   --login-submit-fg: #fafaf9;
 
-  --login-error: #b3402f;
+  --login-error: #b82d35;
 
   --login-dropdown-bg: #ffffff;
-  --login-dropdown-hover: rgba(28, 25, 23, 0.05);
-  --login-dropdown-active: rgba(28, 25, 23, 0.08);
-  --login-dropdown-border: rgba(28, 25, 23, 0.1);
-  --login-dropdown-shadow: 0 16px 36px rgba(28, 25, 23, 0.12);
+  --login-dropdown-hover: rgba(0, 0, 0, 0.05);
+  --login-dropdown-active: rgba(0, 0, 0, 0.08);
+  --login-dropdown-border: rgba(0, 0, 0, 0.1);
+  --login-dropdown-shadow: 0 16px 36px rgba(0, 0, 0, 0.12);
 
-  --login-loader-track: rgba(28, 25, 23, 0.1);
-  --login-loader-bar: #1c1917;
+  --login-loader-track: rgba(0, 0, 0, 0.1);
+  --login-loader-bar: #161616;
 
   // 共享组件 token
   --bg-secondary: var(--login-bg);
@@ -50,7 +50,7 @@
   --text-tertiary: var(--login-text-faint);
   --border-color: var(--login-border);
   --border-hover: var(--login-border-hover);
-  --primary-color: #1c1917;
+  --primary-color: #161616;
   --primary-hover: #000000;
   --primary-active: #292524;
   --primary-contrast: #ffffff;
@@ -61,13 +61,13 @@
 @mixin login-tokens-dark {
   color-scheme: dark;
 
-  --login-bg: #000000;
+  --login-bg: #080808;
   --login-dot-color: #e2e8f0;
   --login-title: #ffffff;
 
-  --login-text: #f5f5f4;
-  --login-text-muted: #a3a3a3;
-  --login-text-faint: #6b6b6b;
+  --login-text: #fafafa;
+  --login-text-muted: #aeaeae;
+  --login-text-faint: #808080;
 
   --login-field-bg: rgba(255, 255, 255, 0.03);
   --login-field-bg-focus: rgba(255, 255, 255, 0.05);
@@ -79,7 +79,7 @@
   --login-hover-bg: rgba(255, 255, 255, 0.06);
   --login-outline: rgba(255, 255, 255, 0.55);
 
-  --login-submit-bg: #f5f5f4;
+  --login-submit-bg: #fafafa;
   --login-submit-hover: #ffffff;
   --login-submit-fg: #0a0a0a;
 
@@ -92,7 +92,7 @@
   --login-dropdown-shadow: 0 18px 40px rgba(0, 0, 0, 0.6);
 
   --login-loader-track: rgba(255, 255, 255, 0.1);
-  --login-loader-bar: #f5f5f4;
+  --login-loader-bar: #fafafa;
 
   --bg-secondary: var(--login-bg);
   --bg-primary: #0e0e0e;
@@ -101,7 +101,7 @@
   --text-tertiary: var(--login-text-faint);
   --border-color: var(--login-border);
   --border-hover: var(--login-border-hover);
-  --primary-color: #f5f5f4;
+  --primary-color: #fafafa;
   --primary-hover: #ffffff;
   --primary-active: #e7e5e4;
   --primary-contrast: #0a0a0a;

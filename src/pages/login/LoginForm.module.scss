@@ -1,5 +1,5 @@
-$field-height: 44px;
-$field-radius: 10px;
+$field-height: 34px;
+$field-radius: 6px;
 
 @keyframes fieldRise {
   from {
@@ -105,7 +105,7 @@ $field-radius: 10px;
   border: 1px solid var(--border-color);
   background: var(--login-field-bg);
   color: var(--text-primary);
-  font-size: 14px;
+  font-size: 13px;
 }
 
 .input {
@@ -229,10 +229,11 @@ $field-radius: 10px;
   gap: 8px;
   border: 0;
   border-radius: $field-radius;
-  background: var(--login-submit-bg);
+  background: linear-gradient(var(--highlight), transparent), var(--login-submit-bg);
+  box-shadow: var(--shadow-contrast);
   color: var(--login-submit-fg);
   font: inherit;
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 600;
   letter-spacing: 0.01em;
   cursor: pointer;

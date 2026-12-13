@@ -4,101 +4,74 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: $spacing-sm;
-  border: 1px solid transparent;
+  gap: 6px;
+  min-height: 28px;
+  border: 0;
   border-radius: $radius-md;
-  padding: 10px 14px;
-  font-weight: 600;
+  padding: 4px 11px;
+  font-size: 13px;
+  font-weight: 530;
+  line-height: 20px;
+  color: var(--text);
+  background: var(--button);
+  box-shadow: var(--shadow-button);
   cursor: pointer;
-  transition: all $transition-fast;
-  background-color: var(--bg-secondary);
-  color: var(--text-primary);
+  transition:
+    background-color var(--dur-press),
+    box-shadow var(--dur-press);
+
+  &:enabled:hover {
+    background-image: linear-gradient(var(--hover), var(--hover));
+  }
+  &:enabled:active {
+    background-image: linear-gradient(var(--pressed), var(--pressed));
+  }
 
   &.btn-primary {
-    background-color: var(--primary-solid);
-    color: var(--primary-contrast, #fff);
-    border-color: var(--primary-solid);
-
-    &:hover {
+    background: linear-gradient(var(--highlight), transparent), var(--contrast);
+    color: var(--text-contrast);
+    box-shadow: var(--shadow-contrast);
+    &:enabled:hover {
       background-color: var(--primary-solid-hover);
-      border-color: var(--primary-solid-hover);
     }
   }
-
-  &.btn-secondary {
-    background-color: var(--bg-tertiary);
-    border-color: var(--border-color);
-    color: var(--text-primary);
-
-    &:hover {
-      background-color: var(--bg-hover, var(--bg-tertiary));
-      border-color: var(--border-hover);
-    }
-  }
-
   &.btn-ghost {
     background: transparent;
-    border-color: transparent;
-    color: var(--text-secondary);
-
-    &:hover {
-      color: var(--text-primary);
-      background: var(--bg-tertiary);
+    box-shadow: none;
+    color: var(--text-muted);
+    &:enabled:hover {
+      color: var(--text);
     }
   }
-
   &.btn-danger {
-    background-color: var(--danger-color);
-    border-color: var(--danger-color);
-    color: #fff;
-
-    &:hover {
-      background-color: color-mix(in srgb, var(--danger-color) 88%, #000);
-    }
+    color: var(--danger);
   }
-
   &.btn-full {
     width: 100%;
   }
-
   &.btn-sm {
-    padding: 8px 10px;
-    font-size: 14px;
+    min-height: 24px;
+    padding: 2px 9px;
+    border-radius: $radius-sm;
   }
-
   &:disabled {
-    opacity: 0.6;
+    opacity: 0.5;
     cursor: not-allowed;
-  }
-}
-
-[data-theme='dark'] {
-  .btn {
-    color: #fff;
-  }
-
-  .btn.btn-secondary,
-  .btn.btn-ghost {
-    color: #fff;
   }
 }
 
 .input,
 textarea {
   width: 100%;
-  border: 1px solid var(--border-color);
+  border: 1px solid transparent;
   border-radius: $radius-md;
-  padding: 10px 12px;
-  background-color: var(--bg-secondary);
-  color: var(--text-primary);
-  transition:
-    border-color $transition-fast,
-    box-shadow $transition-fast;
-
+  padding: 5px 9px;
+  background: var(--panel);
+  box-shadow: var(--shadow-input);
+  color: var(--text);
   &:focus {
-    outline: none;
-    border-color: var(--primary-color);
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary-color) 20%, transparent);
+    outline: 2px solid var(--focus);
+    outline-offset: 0;
   }
 }
 
@@ -142,10 +115,9 @@ textarea {
 
 .card {
   background-color: var(--bg-primary);
-  border: 1px solid var(--border-color);
   border-radius: $radius-lg;
   box-shadow: var(--shadow);
-  padding: $spacing-lg;
+  padding: $spacing-md;
 }
 
 .card-header {
@@ -163,8 +135,8 @@ textarea {
   .title {
     flex: 1 1 auto;
     min-width: 0;
-    font-size: 18px;
-    font-weight: 700;
+    font-size: 15px;
+    font-weight: 640;
     color: var(--text-primary);
   }
 }

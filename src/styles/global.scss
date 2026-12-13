@@ -9,7 +9,26 @@
 @use './components.scss';
 @use './layout.scss';
 
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('../assets/fonts/inter.woff2') format('woff2');
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
 body {
+  font-size: 13px;
+  font-weight: 440;
+  line-height: 20px;
+  letter-spacing: -0.04px;
+  font-variant-numeric: tabular-nums;
+  text-rendering: optimizeLegibility;
   background-color: var(--bg-secondary);
   color: var(--text-primary);
   transition:
@@ -44,4 +63,3 @@ body.modal-open .content {
     background: var(--border-hover);
   }
 }
-

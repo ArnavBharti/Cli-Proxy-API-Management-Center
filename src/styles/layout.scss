@@ -2,12 +2,12 @@
 
 :root {
   --header-height: 80px;
-  --shell-gutter: 24px;
-  --sidebar-panel-width: 216px;
+  --shell-gutter: 16px;
+  --sidebar-panel-width: 236px;
   --sidebar-collapsed-width: 60px;
   --sidebar-active-width: var(--sidebar-panel-width);
   --sidebar-gap: 0px;
-  --floating-control-size: 38px;
+  --floating-control-size: 28px;
 }
 
 .app-shell {
@@ -105,17 +105,12 @@
     display: inline-flex;
     align-items: center;
     gap: 4px;
-    padding: 6px;
-    border: 1px solid color-mix(in srgb, var(--border-color) 68%, transparent);
-    border-radius: 16px;
-    background: color-mix(in srgb, var(--bg-primary) 68%, transparent);
-    color: var(--text-secondary);
-    box-shadow:
-      0 18px 44px rgb(0 0 0 / 0.17),
-      inset 0 1px 0 rgb(255 255 255 / 0.04);
-    --glass-blur: 16px;
-    backdrop-filter: var(--glass-backdrop-filter);
-    -webkit-backdrop-filter: var(--glass-backdrop-filter);
+    padding: 4px;
+    border: 0;
+    border-radius: 8px;
+    background: var(--panel);
+    color: var(--text-muted);
+    box-shadow: var(--shadow-raised);
     pointer-events: auto;
   }
 
@@ -134,7 +129,7 @@
     height: var(--floating-control-size);
     min-width: var(--floating-control-size);
     padding: 0;
-    border-radius: 11px;
+    border-radius: 5px;
     background: transparent;
     color: var(--text-secondary);
     border-color: transparent;
@@ -476,7 +471,7 @@
     overflow: hidden;
     color: var(--text-primary);
     font-size: 15px;
-    font-weight: 800;
+    font-weight: 640;
     letter-spacing: 0;
     white-space: nowrap;
   }
@@ -495,12 +490,10 @@
   }
 
   .nav-group-label {
-    padding: 0 10px 2px;
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: color-mix(in srgb, var(--text-primary) 42%, transparent);
+    padding: 6px 10px 2px;
+    font-size: 12px;
+    font-weight: 530;
+    color: var(--text-muted);
     user-select: none;
   }
 
@@ -546,12 +539,12 @@
   }
 
   .nav-item {
-    padding: 6px 10px;
-    border-radius: 9px;
+    padding: 5px 9px;
+    border-radius: 6px;
     border: 1px solid transparent;
     color: var(--text-primary);
     font-size: 13px;
-    font-weight: 600;
+    font-weight: 440;
     text-decoration: none;
     display: flex;
     align-items: center;
@@ -634,22 +627,19 @@
     &:hover {
       background: color-mix(in srgb, var(--text-primary) 7%, transparent);
       border-color: color-mix(in srgb, var(--border-color) 58%, transparent);
-      transform: translateX(1px);
+      transform: none;
 
       .nav-icon {
         color: color-mix(in srgb, var(--text-primary) 82%, transparent);
       }
     }
 
-    // 「你在这里」：强调色只在这里出现一次，淡底 + 强调色文字。
     &.active {
-      background: color-mix(in srgb, var(--primary-color) 11%, transparent);
-      color: var(--primary-active);
-      border-color: color-mix(in srgb, var(--primary-color) 18%, transparent);
-      box-shadow: none;
-
+      background: var(--layer-2);
+      color: var(--text);
+      font-weight: 530;
       .nav-icon {
-        color: var(--primary-active);
+        color: var(--accent);
       }
     }
 

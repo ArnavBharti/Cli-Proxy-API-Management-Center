@@ -10,31 +10,13 @@
   background: var(--login-bg);
   color: var(--text-primary);
 
-  // 移动端顶部点阵横幅的高度
-  --hero-band: clamp(200px, 38dvh, 340px);
-}
-
-.brandPanel {
-  position: relative;
-  flex: 1.15 1 0;
-  min-width: 0;
-  height: 100%;
-  overflow: hidden;
-
-  // 移动端：点阵收为页面顶部的横幅，铺在品牌栏之后、向下淡入底色，表单在其下方
-  @media (max-width: $breakpoint-mobile) {
-    position: absolute;
-    inset: 0 0 auto;
-    z-index: 0;
-    height: var(--hero-band);
-    pointer-events: none;
-  }
+  justify-content: center;
 }
 
 .formPanel {
   flex: 1 1 0;
   min-width: min(400px, 100%);
-  max-width: 640px;
+  max-width: 520px;
   height: 100%;
   min-height: 0;
   display: grid;
@@ -164,11 +146,15 @@
 // 自动外边距在矮屏归零，避免居中内容向上溢出到不可滚动区域。
 .column {
   width: 100%;
-  max-width: 360px;
+  max-width: 408px;
   margin-block: auto;
   display: flex;
   flex-direction: column;
-  gap: 32px;
+  gap: 20px;
+  padding: 24px;
+  border-radius: 10px;
+  background: var(--panel);
+  box-shadow: var(--shadow-raised);
 }
 
 @keyframes headingRise {
@@ -185,7 +171,7 @@
 .title {
   margin: 0;
   animation: headingRise 480ms var(--ease-out-strong) 160ms both;
-  font-size: clamp(26px, 2.2vw, 32px);
+  font-size: 20px;
   font-weight: 600;
   line-height: 1.15;
   letter-spacing: -0.02em;
@@ -199,20 +185,6 @@
 
   .main {
     padding: 16px 0;
-  }
-}
-
-@media (max-height: 560px) {
-  .title {
-    font-size: 24px;
-  }
-}
-
-// 移动端：表单落在顶部点阵横幅下缘附近，点阵在标题之上，不压住输入区。
-// 放在矮屏规则之后以覆盖其 padding；极矮屏（<560px）直接从顶部排布，交给滚动兜底。
-@media (max-width: $breakpoint-mobile) and (min-height: 560px) {
-  .main {
-    padding-top: calc(var(--hero-band) - 128px);
   }
 }
 
@@ -247,7 +219,6 @@
 }
 
 .container[data-phase='exiting'] {
-  .brandPanel,
   .topBar {
     animation: exitToBase 320ms cubic-bezier(0.4, 0, 0.2, 1) both;
   }
@@ -257,7 +228,6 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .brandPanel,
     .topBar,
     .main > * {
       animation: exitToBase 150ms ease both;
